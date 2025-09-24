@@ -8,7 +8,7 @@ export default function ProfileViewScreen({ navigation }: any) {
   const [loading, setLoading] = useState(true);
   const isFocused = useIsFocused();
 
-  const loadProfile = async () => {
+  const loadProfile = async () => { /* carrega o perfil  */
     setLoading(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
@@ -31,9 +31,9 @@ export default function ProfileViewScreen({ navigation }: any) {
     if (isFocused) {
       loadProfile();
     }
-  }, [isFocused]);
+  }, [isFocused]); /* carregar usuario */ 
 
-  if (loading) {
+  if (loading) { /* visual do carregando */
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#000" />
@@ -53,9 +53,9 @@ export default function ProfileViewScreen({ navigation }: any) {
   return (
     <View style={styles.container}>
       {profile.avatar_url ? (
-        <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
+        <Image source={{ uri: profile.avatar_url }} style={styles.avatar} /> /* url do perfil */ 
       ) : (
-        <View style={[styles.avatar, styles.avatarPlaceholder]}>
+        <View style={[styles.avatar, styles.avatarPlaceholder]}> 
           <Text style={{ color: "#888" }}>Sem foto</Text>
         </View>
       )}

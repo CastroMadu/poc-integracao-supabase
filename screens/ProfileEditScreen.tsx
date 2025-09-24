@@ -99,7 +99,7 @@ export default function ProfileEditScreen({ navigation }: any) {
       setLoading(false);
     }
   };
-
+/* deletar img */ 
   const deleteImage = async () => {
     if (!userId) return;
     Alert.alert("Confirmar", "Excluir foto de perfil?", [
